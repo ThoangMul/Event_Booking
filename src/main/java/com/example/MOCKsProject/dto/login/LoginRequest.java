@@ -1,4 +1,4 @@
-package com.example.MOCKsProject.dto;
+package com.example.MOCKsProject.dto.login;
 
 import jakarta.validation.constraints.*;
 

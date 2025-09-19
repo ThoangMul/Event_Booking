@@ -1,14 +1,12 @@
 package com.example.MOCKsProject.service;
 
 
-import com.example.MOCKsProject.dto.RegisterRequest;
+import com.example.MOCKsProject.dto.register.RegisterRequest;
 import com.example.MOCKsProject.entity.Role;
 import com.example.MOCKsProject.entity.User;
 import com.example.MOCKsProject.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
-import javax.swing.*;
 
 @Service
 public class AuthService {

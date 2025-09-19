@@ -1,4 +1,4 @@
-package com.example.MOCKsProject.dto;
+package com.example.MOCKsProject.dto.register;
 
 public class RegisterResponse {
     private Long userId;
