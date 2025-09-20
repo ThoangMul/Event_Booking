@@ -15,41 +15,32 @@ import java.util.List;
 
 @Entity
 @Table(name = "users")
+@Getter
+@Setter
 public class User implements UserDetails {
 
-    @Getter
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Setter
-    @Getter
-    @Column(name = "full_name", nullable = false)
     @NotBlank(message = "Full name is required")
+    @Column(name = "full_name", nullable = false)
     private String fullName;
 
-    @Setter
-    @Getter
     @Column(nullable = false, unique = true)
     @Email(message = "Invalid email format")
     private String email;
 
-    @Setter
     @Column(nullable = false)
     private String password;
 
-    @Setter
-    @Getter
     @Column(length = 512)
     private String avatar;
 
-    @Setter
-    @Getter
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Role role = Role.USER;
 
-    @Getter
     @Column(name = "created_at", updatable = false, insertable = false)
     private Instant createdAt;
 
@@ -65,27 +56,11 @@ public class User implements UserDetails {
     }
 
     @Override
-    public String getPassword() {
-        return password;
-    }
-
+    public boolean isAccountNonExpired() { return true; }
     @Override
-    public boolean isAccountNonExpired() {
-        return true;
-    }
-
+    public boolean isAccountNonLocked() { return true; }
     @Override
-    public boolean isAccountNonLocked() {
-        return true;
-    }
-
+    public boolean isCredentialsNonExpired() { return true; }
     @Override
-    public boolean isCredentialsNonExpired() {
-        return true;
-    }
-
-    @Override
-    public boolean isEnabled() {
-        return true;
-    }
+    public boolean isEnabled() { return true; }
 }

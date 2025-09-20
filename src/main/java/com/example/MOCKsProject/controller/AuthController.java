@@ -1,6 +1,6 @@
 package com.example.MOCKsProject.controller;
 
-import com.example.MOCKsProject.dto.login.LoginRequest;
+import com.example.MOCKsProject.dto.LoginRequest;
 import com.example.MOCKsProject.dto.register.RegisterRequest;
 import com.example.MOCKsProject.entity.User;
 import com.example.MOCKsProject.service.AuthService;
@@ -11,10 +11,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Date;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -32,7 +32,10 @@ public class AuthController {
     @PostMapping("/register")
     public ResponseEntity<?> register(@Valid @RequestBody RegisterRequest req, BindingResult bindingResult) {
         if (bindingResult.hasErrors()) {
+                        List<String> order = List.of("fullName", "email", "password");
+
             List<Map<String, String>> errors = bindingResult.getFieldErrors().stream()
+                    .sorted(Comparator.comparingInt(err -> order.indexOf(err.getField())))
                     .map(err -> {
                         Map<String, String> e = new LinkedHashMap<>();
                         e.put("field", err.getField());
@@ -65,20 +68,27 @@ public class AuthController {
             return ResponseEntity.status(HttpStatus.CREATED).body(response);
 
         } catch (IllegalArgumentException ex) {
+            Map<String, String> error = new LinkedHashMap<>();
+            error.put("field", "email");
+            error.put("message", ex.getMessage());
+
             Map<String, Object> response = new LinkedHashMap<>();
             response.put("success", false);
             response.put("message", "Validation failed");
-            response.put("errors", List.of(Map.of("field", "email", "message", ex.getMessage())));
+            response.put("errors", List.of(error));
 
             return ResponseEntity.unprocessableEntity().body(response);
         }
     }
 
-    // ========================= LOGIN =========================
+    // LOGIN
     @PostMapping("/login")
     public ResponseEntity<?> login(@Valid @RequestBody LoginRequest req, BindingResult bindingResult) {
         if (bindingResult.hasErrors()) {
+            List<String> order = List.of("email", "password");
+
             List<Map<String, String>> errors = bindingResult.getFieldErrors().stream()
+                    .sorted(Comparator.comparingInt(err -> order.indexOf(err.getField())))
                     .map(err -> {
                         Map<String, String> e = new LinkedHashMap<>();
                         e.put("field", err.getField());
@@ -99,9 +109,13 @@ public class AuthController {
             String token = authService.login(req.getEmail(), req.getPassword());
             Date expireAt = jwtService.extractExpiration(token);
 
+            // Convert sang Tokyo time
+            ZonedDateTime expireJST = expireAt.toInstant().atZone(ZoneId.of("Asia/Tokyo"));
+            String formattedExpire = expireJST.format(DateTimeFormatter.ISO_LOCAL_DATE_TIME);
+
             Map<String, Object> data = new LinkedHashMap<>();
             data.put("accessToken", token);
-            data.put("expire", expireAt.toInstant().toString());
+            data.put("expire", formattedExpire);
 
             Map<String, Object> response = new LinkedHashMap<>();
             response.put("success", true);

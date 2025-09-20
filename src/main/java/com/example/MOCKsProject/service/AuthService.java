@@ -1,6 +1,5 @@
 package com.example.MOCKsProject.service;
 
-
 import com.example.MOCKsProject.dto.register.RegisterRequest;
 import com.example.MOCKsProject.entity.Role;
 import com.example.MOCKsProject.entity.User;
@@ -20,7 +19,7 @@ public class AuthService {
         this.jwtService = jwtService;
     }
 
-    // Đăng ký
+    // Register
     public User register(RegisterRequest req) {
         if (userRepo.findByEmail(req.getEmail()).isPresent()) {
             throw new IllegalArgumentException("Email is already registered");
@@ -29,27 +28,21 @@ public class AuthService {
         User user = new User();
         user.setFullName(req.getFullName());
         user.setEmail(req.getEmail());
-        // encode password rồi set
         user.setPassword(encoder.encode(req.getPassword()));
-        // nếu dùng Enum
         user.setRole(Role.USER);
 
         return userRepo.save(user);
     }
 
-    // Đăng nhập
+    // Login
     public String login(String email, String password) {
         User user = userRepo.findByEmail(email)
                 .orElseThrow(() -> new IllegalArgumentException("Invalid email or password"));
 
-        // So sánh mật khẩu nhập vào với mật khẩu đã hash trong DB
         if (!encoder.matches(password, user.getPassword())) {
             throw new IllegalArgumentException("Invalid email or password");
         }
 
-        // Sinh JWT token
         return jwtService.generateToken(user);
     }
 }
-
-
