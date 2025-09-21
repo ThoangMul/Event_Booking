@@ -6,7 +6,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor
 public class PaymentResponse {
@@ -14,6 +13,4 @@ public class PaymentResponse {
     private Long bookingId;
     private BigDecimal amount;
     private String status;
-    private LocalDateTime createdAt;
-
 }

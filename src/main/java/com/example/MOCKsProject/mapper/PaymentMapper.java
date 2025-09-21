@@ -14,6 +14,7 @@ public interface PaymentMapper {
     // Entity -> PaymentResponse
     @Mapping(target = "paymentId", source = "id")
     @Mapping(target = "bookingId", source = "booking.id")
+    @Mapping(target = "amount", source = "amount")
     @Mapping(target = "status", source = "status")
     PaymentResponse toResponse(Payment payment);
 
