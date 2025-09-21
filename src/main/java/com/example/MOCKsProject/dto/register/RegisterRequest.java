@@ -17,6 +17,12 @@ public class RegisterRequest {
     @Email(message = "Invalid email format")
     private String email;
 
+    public RegisterRequest(String fullName, String email, String password) {
+        this.fullName = fullName;
+        this.email = email;
+        this.password = password;
+    }
+
     @Pattern(
             regexp = "^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d]{8,}$",
             message = "Password must be at least 8 characters and contain letters and numbers"

@@ -1,8 +1,9 @@
 package com.example.MOCKsProject.controller;
 
-import com.example.MOCKsProject.dto.LoginRequest;
+import com.example.MOCKsProject.dto.login.LoginRequest;
 import com.example.MOCKsProject.dto.register.RegisterRequest;
-import com.example.MOCKsProject.entity.User;
+import com.example.MOCKsProject.dto.register.RegisterResponse;
+import com.example.MOCKsProject.dto.token.TokenResponse;
 import com.example.MOCKsProject.service.AuthService;
 import com.example.MOCKsProject.service.JwtService;
 import jakarta.validation.Valid;
@@ -11,9 +12,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 @RestController
@@ -21,11 +19,9 @@ import java.util.*;
 public class AuthController {
 
     private final AuthService authService;
-    private final JwtService jwtService;
 
     public AuthController(AuthService authService, JwtService jwtService) {
         this.authService = authService;
-        this.jwtService = jwtService;
     }
 
     // REGISTER
@@ -53,10 +49,10 @@ public class AuthController {
         }
 
         try {
-            User savedUser = authService.register(req);
+            RegisterResponse savedUser = authService.register(req);
 
             Map<String, Object> data = new LinkedHashMap<>();
-            data.put("userId", savedUser.getId());
+            data.put("userId", savedUser.getUserId());
             data.put("fullName", savedUser.getFullName());
             data.put("email", savedUser.getEmail());
 
@@ -106,21 +102,12 @@ public class AuthController {
         }
 
         try {
-            String token = authService.login(req.getEmail(), req.getPassword());
-            Date expireAt = jwtService.extractExpiration(token);
-
-            // Convert sang Tokyo time
-            ZonedDateTime expireJST = expireAt.toInstant().atZone(ZoneId.of("Asia/Tokyo"));
-            String formattedExpire = expireJST.format(DateTimeFormatter.ISO_LOCAL_DATE_TIME);
-
-            Map<String, Object> data = new LinkedHashMap<>();
-            data.put("accessToken", token);
-            data.put("expire", formattedExpire);
+            TokenResponse tokenResponse = authService.login(req.getEmail(), req.getPassword());
 
             Map<String, Object> response = new LinkedHashMap<>();
             response.put("success", true);
             response.put("message", "Login successful");
-            response.put("data", data);
+            response.put("data", tokenResponse);
 
             return ResponseEntity.ok(response);
 

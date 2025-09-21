@@ -1,10 +1,12 @@
 package com.example.MOCKsProject.dto.register;
 
 import lombok.AllArgsConstructor;
-import lombok.Getter;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
-@Getter
+@Data
 @AllArgsConstructor
+@NoArgsConstructor
 public class RegisterResponse {
     private Long userId;
     private String fullName;
