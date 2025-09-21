@@ -1,11 +1,18 @@
 package com.example.MOCKsProject.service;
 
 import com.example.MOCKsProject.dto.register.RegisterRequest;
+import com.example.MOCKsProject.dto.register.RegisterResponse;
+import com.example.MOCKsProject.dto.token.TokenResponse;
 import com.example.MOCKsProject.entity.Role;
 import com.example.MOCKsProject.entity.User;
 import com.example.MOCKsProject.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Date;
 
 @Service
 public class AuthService {
@@ -19,8 +26,8 @@ public class AuthService {
         this.jwtService = jwtService;
     }
 
-    // Register
-    public User register(RegisterRequest req) {
+    // REGISTER
+    public RegisterResponse register(RegisterRequest req) {
         if (userRepo.findByEmail(req.getEmail()).isPresent()) {
             throw new IllegalArgumentException("Email is already registered");
         }
@@ -31,11 +38,12 @@ public class AuthService {
         user.setPassword(encoder.encode(req.getPassword()));
         user.setRole(Role.USER);
 
-        return userRepo.save(user);
+        User saved = userRepo.save(user);
+        return new RegisterResponse(saved.getId(), saved.getFullName(), saved.getEmail());
     }
 
-    // Login
-    public String login(String email, String password) {
+    // LOGIN (trả về TokenResponse)
+    public TokenResponse login(String email, String password) {
         User user = userRepo.findByEmail(email)
                 .orElseThrow(() -> new IllegalArgumentException("Invalid email or password"));
 
@@ -43,6 +51,12 @@ public class AuthService {
             throw new IllegalArgumentException("Invalid email or password");
         }
 
-        return jwtService.generateToken(user);
+        String token = jwtService.generateToken(user);
+        Date expireAt = jwtService.extractExpiration(token);
+        ZonedDateTime expireJST = expireAt.toInstant().atZone(ZoneId.of("Asia/Tokyo"));
+        String formattedExpire = expireJST.format(DateTimeFormatter.ISO_LOCAL_DATE_TIME);
+
+        return new TokenResponse(token, formattedExpire);
     }
 }
+
