@@ -41,7 +41,6 @@ public class PaymentService {
             throw new BadRequestException("Booking already paid");
         }
 
-
         // Check payment in booking
         Optional<Payment> existingPayment = paymentRepository.findByBookingId(request.getBookingId());
         if (existingPayment.isPresent()) {

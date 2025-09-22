@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 @RestController
@@ -24,15 +25,17 @@ public class BookingController {
     public ResponseEntity<Map<String, Object>> createBooking(
             @RequestBody @Valid BookingRequest request) {
 
-        //Fake userId
+        // Fake userId
         Long userId = 1L;
 
         BookingResponse response = bookingService.createBooking(userId, request);
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
-                "success", true,
-                "message", "Booking successful",
-                "data", response
-        ));
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("success", true);
+        body.put("message", "Booking successful");
+        body.put("data", response);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(body);
     }
+
 }

@@ -8,6 +8,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 @RestController
 @RequestMapping("/api/payments")
 public class PaymentController {
@@ -19,8 +22,18 @@ public class PaymentController {
     }
 
     @PostMapping
-    public ResponseEntity<PaymentResponse> processPayment(@RequestBody @Valid PaymentRequest request) {
+    public ResponseEntity<Map<String, Object>> processPayment(
+            @RequestBody @Valid PaymentRequest request) {
+
         PaymentResponse response = paymentService.processPayment(request);
-        return ResponseEntity.status(HttpStatus.OK).body(response);
+
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("success", true);
+        body.put("message", "Payment successful");
+        body.put("data", response);
+
+        return ResponseEntity.status(HttpStatus.OK).body(body);
     }
+
+
 }
