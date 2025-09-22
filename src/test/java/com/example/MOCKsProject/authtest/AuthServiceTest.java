@@ -1,4 +1,4 @@
-package com.example.MOCKsProject.service;
+package com.example.MOCKsProject.authtest;
 
 import com.example.MOCKsProject.dto.register.RegisterRequest;
 import com.example.MOCKsProject.dto.register.RegisterResponse;
@@ -6,6 +6,8 @@ import com.example.MOCKsProject.dto.token.TokenResponse;
 import com.example.MOCKsProject.entity.Role;
 import com.example.MOCKsProject.entity.User;
 import com.example.MOCKsProject.repository.UserRepository;
+import com.example.MOCKsProject.service.AuthService;
+import com.example.MOCKsProject.service.JwtService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
