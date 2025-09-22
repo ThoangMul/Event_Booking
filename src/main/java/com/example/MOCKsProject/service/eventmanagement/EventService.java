@@ -1,16 +1,12 @@
-package com.example.MOCKsProject.service.eventlist;
+package com.example.MOCKsProject.service.eventmanagement;
 
-import com.example.MOCKsProject.dto.eventlist.EventRequest;
-import com.example.MOCKsProject.dto.eventlist.EventResponse;
-import com.example.MOCKsProject.entity.eventlist.Event;
+import com.example.MOCKsProject.dto.eventmanagement.EventRequest;
+import com.example.MOCKsProject.dto.eventmanagement.EventResponse;
+import com.example.MOCKsProject.entity.eventmanagement.Event;
 import com.example.MOCKsProject.exception.loginregister.ResourceNotFoundException;
 import com.example.MOCKsProject.mapper.EventMapper;
-import com.example.MOCKsProject.repository.eventlist.EventRepository;
-import org.springframework.http.HttpStatus;
+import com.example.MOCKsProject.repository.eventmanagement.EventRepository;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
-
-import java.math.BigDecimal;
 
 @Service
 public class EventService {

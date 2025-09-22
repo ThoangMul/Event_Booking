@@ -1,11 +1,9 @@
-package com.example.MOCKsProject.controller.eventlist;
+package com.example.MOCKsProject.controller.eventmanagement;
 
-import com.example.MOCKsProject.dto.eventlist.EventRequest;
-import com.example.MOCKsProject.entity.eventlist.Event;
+import com.example.MOCKsProject.dto.eventmanagement.EventRequest;
 import com.example.MOCKsProject.exception.loginregister.ResourceNotFoundException;
-import com.example.MOCKsProject.service.eventlist.EventService;
+import com.example.MOCKsProject.service.eventmanagement.EventService;
 import jakarta.validation.Valid;
-import org.mapstruct.Mapping;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;

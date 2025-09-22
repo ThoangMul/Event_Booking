@@ -1,4 +1,4 @@
-package com.example.MOCKsProject.dto.eventlist;
+package com.example.MOCKsProject.dto.eventmanagement;
 
 import jakarta.validation.constraints.*;
 import org.hibernate.validator.constraints.URL;

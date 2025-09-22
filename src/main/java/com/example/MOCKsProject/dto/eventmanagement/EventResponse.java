@@ -1,4 +1,4 @@
-package com.example.MOCKsProject.dto.eventlist;
+package com.example.MOCKsProject.dto.eventmanagement;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
