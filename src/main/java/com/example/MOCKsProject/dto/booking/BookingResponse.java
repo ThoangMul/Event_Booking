@@ -11,7 +11,7 @@ public class BookingResponse {
     private EventSummary event;
     private Integer quantity;
     private BigDecimal totalPrice;
-    private LocalDateTime createdAt;
+    //private LocalDateTime createdAt;
 
     @Getter @Setter
     @NoArgsConstructor @AllArgsConstructor

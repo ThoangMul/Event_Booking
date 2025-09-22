@@ -17,6 +17,7 @@ public interface BookingMapper {
     @Mapping(target = "event.title", source = "event.title")
     @Mapping(target = "event.dateTime", source = "event.dateTime")
     @Mapping(target = "event.location", source = "event.location")
+    //@Mapping(target = "createdAt", source = "createdAt")
     BookingResponse toResponse(Booking booking);
 
     // Map BookingRequest -> Booking entity
