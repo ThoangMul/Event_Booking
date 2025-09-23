@@ -1,5 +1,7 @@
 package com.example.MOCKsProject.security;
 
+import com.example.MOCKsProject.exception.CustomAccessDeniedHandler;
+import com.example.MOCKsProject.exception.CustomAuthenticationEntryPoint;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -21,11 +23,15 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
     private final JwtAuthenticationFilter jwt;
     private final UserDetailsService uds;
+    private final CustomAuthenticationEntryPoint customAuthenticationEntryPoint;
+    private final CustomAccessDeniedHandler customAccessDeniedHandler;
 
 
-    public SecurityConfig(JwtAuthenticationFilter jwt, UserDetailsService uds) {
+    public SecurityConfig(JwtAuthenticationFilter jwt, UserDetailsService uds, CustomAuthenticationEntryPoint customAuthenticationEntryPoint, CustomAccessDeniedHandler customAccessDeniedHandler) {
         this.jwt = jwt;
         this.uds = uds;
+        this.customAuthenticationEntryPoint = customAuthenticationEntryPoint;
+        this.customAccessDeniedHandler = customAccessDeniedHandler;
     }
 
     @Bean
@@ -41,16 +47,8 @@ public class SecurityConfig {
                 )
                 .authenticationProvider(authenticationProvider())
                 .exceptionHandling(ex -> ex
-                        .authenticationEntryPoint((req, res, e) -> {
-                            res.setContentType("application/json");
-                            res.setCharacterEncoding("UTF-8");
-                            res.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-                            res.getWriter().write("Unauthorized: Token missing or invalid");
-                        })
-                        .accessDeniedHandler((req, res, e) -> {
-                            res.setStatus(HttpServletResponse.SC_FORBIDDEN);
-                            res.getWriter().write("Forbidden: Not enough privileges");
-                        })
+                        .authenticationEntryPoint(customAuthenticationEntryPoint)
+                        .accessDeniedHandler(customAccessDeniedHandler)
                 )
                 .addFilterBefore(jwt, UsernamePasswordAuthenticationFilter.class);
 
