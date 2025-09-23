@@ -59,4 +59,15 @@ public class JwtService {
                 .getExpiration();
         return expiration.before(new Date());
     }
+
+    //(Nguyen Sinh): Get userId
+    public Long extractUserId(String token) {
+        return Jwts.parser()
+                .verifyWith(key)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload()
+                .get("userId", Long.class);
+    }
+
 }
