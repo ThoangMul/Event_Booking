@@ -1,4 +1,4 @@
-package com.example.MOCKsProject.entity.eventmanagement;
+package com.example.MOCKsProject.entity.eventlist;
 
 import jakarta.persistence.*;
 

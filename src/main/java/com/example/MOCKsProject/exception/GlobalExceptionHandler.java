@@ -51,6 +51,18 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return  ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
     }
 
+    @ExceptionHandler(ValidationException.class)
+    public ResponseEntity<?> handleValidationException(ValidationException ex) {
+        Map<String, Object> body = new LinkedHashMap<>();
+
+        body.put("success", false);
+        body.put("message", "Validation Failed");
+        body.put("errors", ex.getErrors());
+
+        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(body);
+    }
+
+
     // Xử lý mặc định
 //    @ExceptionHandler(Exception.class)
 //    public ResponseEntity<?> handleGeneric(Exception ex) {

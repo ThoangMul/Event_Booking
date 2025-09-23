@@ -1,12 +1,18 @@
-package com.example.MOCKsProject.service.eventmanagement;
+package com.example.MOCKsProject.service.eventlist;
 
-import com.example.MOCKsProject.dto.eventmanagement.EventRequest;
-import com.example.MOCKsProject.dto.eventmanagement.EventResponse;
-import com.example.MOCKsProject.entity.eventmanagement.Event;
+import com.example.MOCKsProject.dto.eventlist.EventRequest;
+import com.example.MOCKsProject.dto.eventlist.EventResponse;
+import com.example.MOCKsProject.entity.eventlist.Event;
 import com.example.MOCKsProject.exception.loginregister.ResourceNotFoundException;
 import com.example.MOCKsProject.mapper.EventMapper;
-import com.example.MOCKsProject.repository.eventmanagement.EventRepository;
+import com.example.MOCKsProject.repository.eventlist.EventRepository;
+import org.springframework.boot.autoconfigure.data.web.SpringDataWebProperties;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 public class EventService {
@@ -60,5 +66,11 @@ public class EventService {
                 .orElseThrow(() -> new ResourceNotFoundException("Event not found"));
 
         return EventMapper.toDTO(event);
+    }
+
+    public Page<EventResponse> getEvent(String type, String search, int page, int size) {
+        Pageable pageable = PageRequest.of(page - 1, size);
+
+        return eventRepository.findByWithUpcomming(search, pageable).map(event -> EventMapper.toDTO(event));
     }
 }
