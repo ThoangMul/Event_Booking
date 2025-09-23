@@ -1,90 +1,122 @@
 package com.example.MOCKsProject.controller;
 
-import com.example.MOCKsProject.dto.LoginRequest;
-import com.example.MOCKsProject.dto.RegisterRequest;
-import com.example.MOCKsProject.entity.User;
+import com.example.MOCKsProject.dto.login.LoginRequest;
+import com.example.MOCKsProject.dto.register.RegisterRequest;
+import com.example.MOCKsProject.dto.register.RegisterResponse;
+import com.example.MOCKsProject.dto.token.TokenResponse;
 import com.example.MOCKsProject.service.AuthService;
+import com.example.MOCKsProject.service.JwtService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
+
     private final AuthService authService;
 
-    public AuthController(AuthService authService) {
+    public AuthController(AuthService authService, JwtService jwtService) {
         this.authService = authService;
     }
 
-    // Register
+    // REGISTER
     @PostMapping("/register")
     public ResponseEntity<?> register(@Valid @RequestBody RegisterRequest req, BindingResult bindingResult) {
         if (bindingResult.hasErrors()) {
+                        List<String> order = List.of("fullName", "email", "password");
+
             List<Map<String, String>> errors = bindingResult.getFieldErrors().stream()
-                    .map(err -> Map.of("field", err.getField(), "message", err.getDefaultMessage()))
+                    .sorted(Comparator.comparingInt(err -> order.indexOf(err.getField())))
+                    .map(err -> {
+                        Map<String, String> e = new LinkedHashMap<>();
+                        e.put("field", err.getField());
+                        e.put("message", err.getDefaultMessage());
+                        return e;
+                    })
                     .toList();
 
-            return ResponseEntity.unprocessableEntity().body(Map.of(
-                    "success", false,
-                    "message", "Validation failed",
-                    "errors", errors
-            ));
+            Map<String, Object> response = new LinkedHashMap<>();
+            response.put("success", false);
+            response.put("message", "Validation failed");
+            response.put("errors", errors);
+
+            return ResponseEntity.unprocessableEntity().body(response);
         }
 
         try {
-            User savedUser = authService.register(req);
-            return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
-                    "success", true,
-                    "message", "Registration successful",
-                    "data", Map.of(
-                            "userId", savedUser.getId(),
-                            "fullName", savedUser.getFullName(),
-                            "email", savedUser.getEmail()
-                    )
-            ));
+            RegisterResponse savedUser = authService.register(req);
+
+            Map<String, Object> data = new LinkedHashMap<>();
+            data.put("userId", savedUser.getUserId());
+            data.put("fullName", savedUser.getFullName());
+            data.put("email", savedUser.getEmail());
+
+            Map<String, Object> response = new LinkedHashMap<>();
+            response.put("success", true);
+            response.put("message", "Registration successful");
+            response.put("data", data);
+
+            return ResponseEntity.status(HttpStatus.CREATED).body(response);
+
         } catch (IllegalArgumentException ex) {
-            return ResponseEntity.unprocessableEntity().body(Map.of(
-                    "success", false,
-                    "message", "Validation failed",
-                    "errors", List.of(Map.of("field", "email", "message", ex.getMessage()))
-            ));
+            Map<String, String> error = new LinkedHashMap<>();
+            error.put("field", "email");
+            error.put("message", ex.getMessage());
+
+            Map<String, Object> response = new LinkedHashMap<>();
+            response.put("success", false);
+            response.put("message", "Validation failed");
+            response.put("errors", List.of(error));
+
+            return ResponseEntity.unprocessableEntity().body(response);
         }
     }
 
-    // Login
+    // LOGIN
     @PostMapping("/login")
     public ResponseEntity<?> login(@Valid @RequestBody LoginRequest req, BindingResult bindingResult) {
         if (bindingResult.hasErrors()) {
+            List<String> order = List.of("email", "password");
+
             List<Map<String, String>> errors = bindingResult.getFieldErrors().stream()
-                    .map(err -> Map.of("field", err.getField(), "message", err.getDefaultMessage()))
+                    .sorted(Comparator.comparingInt(err -> order.indexOf(err.getField())))
+                    .map(err -> {
+                        Map<String, String> e = new LinkedHashMap<>();
+                        e.put("field", err.getField());
+                        e.put("message", err.getDefaultMessage());
+                        return e;
+                    })
                     .toList();
 
-            return ResponseEntity.unprocessableEntity().body(Map.of(
-                    "success", false,
-                    "message", "Validation failed",
-                    "errors", errors
-            ));
+            Map<String, Object> response = new LinkedHashMap<>();
+            response.put("success", false);
+            response.put("message", "Validation failed");
+            response.put("errors", errors);
+
+            return ResponseEntity.unprocessableEntity().body(response);
         }
 
         try {
-            String token = authService.login(req.getEmail(), req.getPassword());
-            return ResponseEntity.ok(Map.of(
-                    "success", true,
-                    "message", "Login successful",
-                    "data", Map.of("accessToken", token, "expire", "2025-07-31T23:59:59Z")
-            ));
+            TokenResponse tokenResponse = authService.login(req.getEmail(), req.getPassword());
+
+            Map<String, Object> response = new LinkedHashMap<>();
+            response.put("success", true);
+            response.put("message", "Login successful");
+            response.put("data", tokenResponse);
+
+            return ResponseEntity.ok(response);
+
         } catch (IllegalArgumentException ex) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of(
-                    "success", false,
-                    "message", "Invalid email or password"
-            ));
+            Map<String, Object> response = new LinkedHashMap<>();
+            response.put("success", false);
+            response.put("message", "Invalid email or password");
+
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
         }
     }
 }
-

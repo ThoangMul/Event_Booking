@@ -1,14 +1,18 @@
 package com.example.MOCKsProject.service;
 
-
-import com.example.MOCKsProject.dto.RegisterRequest;
+import com.example.MOCKsProject.dto.register.RegisterRequest;
+import com.example.MOCKsProject.dto.register.RegisterResponse;
+import com.example.MOCKsProject.dto.token.TokenResponse;
 import com.example.MOCKsProject.entity.Role;
 import com.example.MOCKsProject.entity.User;
 import com.example.MOCKsProject.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import javax.swing.*;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Date;
 
 @Service
 public class AuthService {
@@ -22,8 +26,8 @@ public class AuthService {
         this.jwtService = jwtService;
     }
 
-    // Đăng ký
-    public User register(RegisterRequest req) {
+    // REGISTER
+    public RegisterResponse register(RegisterRequest req) {
         if (userRepo.findByEmail(req.getEmail()).isPresent()) {
             throw new IllegalArgumentException("Email is already registered");
         }
@@ -31,27 +35,28 @@ public class AuthService {
         User user = new User();
         user.setFullName(req.getFullName());
         user.setEmail(req.getEmail());
-        // encode password rồi set
         user.setPassword(encoder.encode(req.getPassword()));
-        // nếu dùng Enum
         user.setRole(Role.USER);
 
-        return userRepo.save(user);
+        User saved = userRepo.save(user);
+        return new RegisterResponse(saved.getId(), saved.getFullName(), saved.getEmail());
     }
 
-    // Đăng nhập
-    public String login(String email, String password) {
+    // LOGIN (trả về TokenResponse)
+    public TokenResponse login(String email, String password) {
         User user = userRepo.findByEmail(email)
                 .orElseThrow(() -> new IllegalArgumentException("Invalid email or password"));
 
-        // So sánh mật khẩu nhập vào với mật khẩu đã hash trong DB
         if (!encoder.matches(password, user.getPassword())) {
             throw new IllegalArgumentException("Invalid email or password");
         }
 
-        // Sinh JWT token
-        return jwtService.generateToken(user);
+        String token = jwtService.generateToken(user);
+        Date expireAt = jwtService.extractExpiration(token);
+        ZonedDateTime expireJST = expireAt.toInstant().atZone(ZoneId.of("Asia/Tokyo"));
+        String formattedExpire = expireJST.format(DateTimeFormatter.ISO_LOCAL_DATE_TIME);
+
+        return new TokenResponse(token, formattedExpire);
     }
 }
-
 

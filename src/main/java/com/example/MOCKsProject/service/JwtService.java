@@ -25,6 +25,7 @@ public class JwtService {
         this.expMinutes = expMinutes;
     }
 
+    // Sinh token với expire time
     public String generateToken(User user) {
         Instant now = Instant.now();
         return Jwts.builder()
@@ -36,6 +37,7 @@ public class JwtService {
                 .compact();
     }
 
+    // Trích xuất username (email)
     public String extractUsername(String token) {
         return Jwts.parser()
                 .verifyWith(key)
@@ -45,18 +47,24 @@ public class JwtService {
                 .getSubject();
     }
 
+    // Trích xuất expire
+    public Date extractExpiration(String token) {
+        return Jwts.parser()
+                .verifyWith(key)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload()
+                .getExpiration();
+    }
+
+    // Kiểm tra token hợp lệ
     public boolean isTokenValid(String token, UserDetails userDetails) {
         final String username = extractUsername(token);
         return (username.equals(userDetails.getUsername()) && !isTokenExpired(token));
     }
 
     private boolean isTokenExpired(String token) {
-        Date expiration = Jwts.parser()
-                .verifyWith(key)
-                .build()
-                .parseSignedClaims(token)
-                .getPayload()
-                .getExpiration();
+        Date expiration = extractExpiration(token);
         return expiration.before(new Date());
     }
 
