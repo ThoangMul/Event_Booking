@@ -1,6 +1,6 @@
-package com.example.MOCKsProject.repository.loginregister;
+package com.example.MOCKsProject.repository;
 
-import com.example.MOCKsProject.entity.loginregister.User;
+import com.example.MOCKsProject.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

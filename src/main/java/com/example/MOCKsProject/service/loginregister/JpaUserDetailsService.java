@@ -1,7 +1,7 @@
 package com.example.MOCKsProject.service.loginregister;
 
 import com.example.MOCKsProject.exception.loginregister.ResourceNotFoundException;
-import com.example.MOCKsProject.repository.loginregister.UserRepository;
+import com.example.MOCKsProject.repository.UserRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -16,7 +16,7 @@ public class JpaUserDetailsService implements UserDetailsService {
     }
 
     @Override
-    public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-        return userRepository.findByEmail(email).orElseThrow(() -> new ResourceNotFoundException("Email Not Found"));
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        return userRepository.findByEmail(username).orElseThrow(() -> new ResourceNotFoundException("Email Not Found"));
     }
 }

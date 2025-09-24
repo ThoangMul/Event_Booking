@@ -1,8 +1,7 @@
 package com.example.MOCKsProject.service.loginregister;
 
-import com.example.MOCKsProject.entity.loginregister.User;
+import com.example.MOCKsProject.entity.User;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
@@ -11,7 +10,6 @@ import org.springframework.stereotype.Service;
 import javax.crypto.SecretKey;
 import java.sql.Date;
 import java.time.Instant;
-import java.util.Base64;
 
 @Service
 public class JwtService {
@@ -34,7 +32,7 @@ public class JwtService {
                 .compact();
     }
 
-    public String extractUsername(String token) {
+    public String extractEmail(String token) {
         return Jwts.parser().verifyWith(key).build().parseSignedClaims(token).getPayload().getSubject();
     }
 }
