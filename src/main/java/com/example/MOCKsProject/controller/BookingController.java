@@ -3,6 +3,7 @@ package com.example.MOCKsProject.controller;
 import com.example.MOCKsProject.dto.booking.BookingRequest;
 import com.example.MOCKsProject.dto.booking.BookingResponse;
 import com.example.MOCKsProject.service.BookingService;
+import com.example.MOCKsProject.service.JwtService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,17 +17,22 @@ import java.util.Map;
 public class BookingController {
 
     private final BookingService bookingService;
+    private final JwtService jwtService;
 
-    public BookingController(BookingService bookingService) {
+    public BookingController(BookingService bookingService, JwtService jwtService) {
         this.bookingService = bookingService;
+        this.jwtService = jwtService;
     }
 
     @PostMapping
     public ResponseEntity<Map<String, Object>> createBooking(
-            @RequestBody @Valid BookingRequest request) {
+            @RequestBody @Valid BookingRequest request,
+            @RequestHeader("Authorization") String authHeader) {
 
-        // Fake userId
-        Long userId = 1L;
+        // get token from header
+        //String token = authHeader.substring(7);
+        String token = authHeader.replace("Bearer ", "");
+        Long userId = jwtService.extractUserId(token);
 
         BookingResponse response = bookingService.createBooking(userId, request);
 
