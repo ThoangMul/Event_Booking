@@ -33,6 +33,9 @@ public class AuthService {
         u.setEmail(registerRequest.email());
         u.setPasswordHash(BCrypt.hashpw(registerRequest.password(), BCrypt.gensalt()));
         u.setRole(registerRequest.role() == null ? Role.USER : registerRequest.role());
+        u.setLocation(registerRequest.location());
+        u.setLatitude(registerRequest.latitude());
+        u.setLongitude(registerRequest.longitude());
 
         User savedUser = userRepository.save(u);
 

@@ -6,6 +6,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 
+import java.math.BigDecimal;
+
 public record RegisterRequest (
         @NotBlank(message = "Full name is required")
         String fullName,
@@ -17,6 +19,12 @@ public record RegisterRequest (
         @NotNull(message = "Password is required")
         String password,
 
-        Role role
+        Role role,
+
+        String location,
+
+        BigDecimal latitude,
+
+        BigDecimal longitude
 ) {
 }

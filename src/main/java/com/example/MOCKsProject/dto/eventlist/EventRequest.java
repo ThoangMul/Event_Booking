@@ -17,6 +17,10 @@ public class EventRequest {
     @NotBlank(message = "Location is required")
     private String location;
 
+    private BigDecimal latitude;
+
+    private BigDecimal longitude;
+
     @NotNull(message = "Price is required")
     @DecimalMin(value = "0.0", inclusive = true, message = "Price must be >= 0")
     private BigDecimal price;
@@ -73,5 +77,21 @@ public class EventRequest {
 
     public void setUrl(String url) {
         this.url = url;
+    }
+
+    public BigDecimal getLatitude() {
+        return latitude;
+    }
+
+    public void setLatitude(BigDecimal latitude) {
+        this.latitude = latitude;
+    }
+
+    public BigDecimal getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(BigDecimal longitude) {
+        this.longitude = longitude;
     }
 }

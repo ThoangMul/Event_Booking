@@ -35,7 +35,7 @@ public class EventController {
     }
 
     @DeleteMapping(value = "/{id}")
-    public ResponseEntity<?> deleteEvent(@PathVariable Integer id){
+    public ResponseEntity<?> deleteEvent(@PathVariable Long id){
         if(id == null ||  id <= 0){
             throw new ResourceNotFoundException("Event not found");
         }
@@ -46,7 +46,7 @@ public class EventController {
     }
 
     @PutMapping(value = "/{id}")
-    public ResponseEntity<?> updateEvent(@PathVariable Integer id,@Valid @RequestBody EventRequest req){
+    public ResponseEntity<?> updateEvent(@PathVariable Long id,@Valid @RequestBody EventRequest req){
         if(id == null ||  id <= 0){
             throw new ResourceNotFoundException("Event not found");
         }
@@ -59,8 +59,7 @@ public class EventController {
     }
 
     @GetMapping(value = "/{id}")
-    @PreAuthorize("hasRole('ADMIN') or #id == authentication.principal.id")
-    public ResponseEntity<?> getEvent(@PathVariable Integer id){
+    public ResponseEntity<?> getEvent(@PathVariable Long id){
         if(id == null ||  id <= 0){
             throw new ResourceNotFoundException("Event not found");
         }
@@ -77,7 +76,7 @@ public class EventController {
             @RequestParam(required = false) String type,
             @RequestParam(required = false) String search,
             @RequestParam(defaultValue = "1") int page,
-            @RequestParam(defaultValue = "10") int pageSize
+            @RequestParam(defaultValue = "10") int size
     ) {
         List<Map<String, String>> errors = new ArrayList<>();
 
@@ -99,7 +98,7 @@ public class EventController {
             errors.add(error);
         }
 
-        if(pageSize < 1) {
+        if(size < 1) {
             Map<String, String> error = new HashMap<>();
 
             error.put("field", "size");
@@ -115,7 +114,7 @@ public class EventController {
         return new ResponseEntity<>(Map.of(
                 "success", true,
                 "message",  "Events fetched successfully",
-                "data", eventService.getEvent(type, search, page, pageSize)
+                "data", eventService.getEvent(type, search, page, size)
         ), HttpStatus.OK);
     }
 }
