@@ -30,6 +30,7 @@ public class JwtService {
         Instant now = Instant.now();
         return Jwts.builder()
                 .subject(user.getEmail())
+                .claim("userId", user.getId()) // (Nguyen Sinh): Add userId claim
                 .claim("role", user.getRole())
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(now.plusSeconds(expMinutes * 60)))
@@ -77,5 +78,4 @@ public class JwtService {
                 .getPayload()
                 .get("userId", Long.class);
     }
-
 }
