@@ -2,6 +2,7 @@ package com.example.MOCKsProject.controller;
 
 import com.example.MOCKsProject.dto.reminder.ReminderRequest;
 import com.example.MOCKsProject.dto.reminder.ReminderResponse;
+import com.example.MOCKsProject.service.JwtService;
 import com.example.MOCKsProject.service.ReminderService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -15,14 +16,23 @@ import java.util.Map;
 public class ReminderController {
 
     private final ReminderService reminderService;
+    private final JwtService jwtService;
 
-    public ReminderController(ReminderService reminderService) {
+    public ReminderController(ReminderService reminderService, JwtService jwtService) {
         this.reminderService = reminderService;
+        this.jwtService = jwtService;
     }
 
     @PutMapping
-    public ResponseEntity<?> updateReminder(@RequestBody @Valid ReminderRequest request) {
-        ReminderResponse responseDto = reminderService.updateReminder(request);
+    public ResponseEntity<?> updateReminder(
+            @RequestHeader("Authorization") String authHeader,
+            @RequestBody @Valid ReminderRequest request) {
+
+        // get userId from token
+        String token = authHeader.substring(7);
+        Long userId = jwtService.extractUserId(token);
+
+        ReminderResponse responseDto = reminderService.updateReminder(userId, request);
 
         Map<String, Object> response = new LinkedHashMap<>();
         response.put("success", true);
@@ -32,3 +42,4 @@ public class ReminderController {
         return ResponseEntity.ok(response);
     }
 }
+

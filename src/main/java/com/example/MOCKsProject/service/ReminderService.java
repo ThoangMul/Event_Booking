@@ -23,10 +23,7 @@ public class ReminderService {
         this.reminderMapper = reminderMapper;
     }
 
-    public ReminderResponse updateReminder(ReminderRequest request) {
-        //Fake userId
-        Long userId = 1L;
-
+    public ReminderResponse updateReminder(Long userId, ReminderRequest request) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new NotFoundException("User not found"));
 
@@ -41,3 +38,4 @@ public class ReminderService {
         return reminderMapper.toResponse(saved);
     }
 }
+

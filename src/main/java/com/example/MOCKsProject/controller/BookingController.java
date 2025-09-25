@@ -29,9 +29,9 @@ public class BookingController {
             @RequestBody @Valid BookingRequest request,
             @RequestHeader("Authorization") String authHeader) {
 
-        // get token from header
-        //String token = authHeader.substring(7);
-        String token = authHeader.replace("Bearer ", "");
+        // get token from token
+        //String token = authHeader.replace("Bearer ", "");
+        String token = authHeader.substring(7);
         Long userId = jwtService.extractUserId(token);
 
         BookingResponse response = bookingService.createBooking(userId, request);

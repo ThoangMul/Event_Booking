@@ -14,7 +14,7 @@ import java.util.Map;
 public class TicketController {
 
     private final TicketService ticketService;
-    private final JwtService jwtService;  // 👈 thêm JwtService
+    private final JwtService jwtService;
 
     public TicketController(TicketService ticketService, JwtService jwtService) {
         this.ticketService = ticketService;
