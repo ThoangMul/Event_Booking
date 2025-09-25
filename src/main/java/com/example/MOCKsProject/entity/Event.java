@@ -12,55 +12,36 @@ public class Event {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, length = 255)
+    @Column(name = "title")
     private String title;
 
     @Column(name = "date_time", nullable = false)
     private LocalDateTime dateTime;
 
-    @Column(nullable = false, length = 255)
+    @Column(name = "location", nullable = false)
     private String location;
 
-    @Column(nullable = false, precision = 10, scale = 8)
+    @Column(name = "latitude", precision = 10, scale = 8)
     private BigDecimal latitude;
 
-    @Column(nullable = false, precision = 11, scale = 8)
+    @Column(name = "longitude", precision = 11, scale = 8)
     private BigDecimal longitude;
 
-    @Column(precision = 10, scale = 2)
-    private BigDecimal price;
+    @Column(name = "price", precision = 10, scale = 2)
+    private BigDecimal price = BigDecimal.ZERO;
 
     @Lob
+    @Column(name = "description")
     private String description;
 
     @Column(name = "image_url", length = 512)
     private String imageUrl;
 
-    @Column(name = "created_at", insertable = false, updatable = false,
-            columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+    @Column(name = "created_at", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
     private LocalDateTime createdAt;
 
-    @Column(name = "updated_at", insertable = false, updatable = false,
-            columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP")
+    @Column(name = "updated_at", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP")
     private LocalDateTime updatedAt;
-
-    public Event() {
-
-    }
-
-    public Event(Long id, String title, LocalDateTime dateTime, String location, BigDecimal latitude, BigDecimal longitude, BigDecimal price, String description, String imageUrl, LocalDateTime createdAt, LocalDateTime updatedAt) {
-        this.id = id;
-        this.title = title;
-        this.dateTime = dateTime;
-        this.location = location;
-        this.latitude = latitude;
-        this.longitude = longitude;
-        this.price = price;
-        this.description = description;
-        this.imageUrl = imageUrl;
-        this.createdAt = createdAt;
-        this.updatedAt = updatedAt;
-    }
 
     public Long getId() {
         return id;
@@ -150,4 +131,3 @@ public class Event {
         this.updatedAt = updatedAt;
     }
 }
-
