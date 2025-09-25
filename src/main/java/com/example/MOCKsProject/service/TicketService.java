@@ -21,9 +21,8 @@ public class TicketService {
         this.ticketMapper = ticketMapper;
     }
 
-    public List<TicketResponse> getMyTickets() {
-        //Fake userId
-        Long userId = 1L;
+
+    public List<TicketResponse> getMyTickets(Long userId) {
 
         List<Booking> bookings = bookingRepository.findByUserId(userId);
 
@@ -36,3 +35,4 @@ public class TicketService {
                 .collect(Collectors.toList());
     }
 }
+
