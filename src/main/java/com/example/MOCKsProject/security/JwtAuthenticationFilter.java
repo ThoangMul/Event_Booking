@@ -1,7 +1,7 @@
-package com.example.MOCKsProject.security.main;
+package com.example.MOCKsProject.security;
 
-import com.example.MOCKsProject.service.main.JwtService;
-import com.example.MOCKsProject.service.main.JpaUserDetailsService;
+import com.example.MOCKsProject.service.JwtService;
+import com.example.MOCKsProject.service.JpaUserDetailsService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;

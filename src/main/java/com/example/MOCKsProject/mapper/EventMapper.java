@@ -1,8 +1,8 @@
-package com.example.MOCKsProject.mapper.main;
+package com.example.MOCKsProject.mapper;
 
 import com.example.MOCKsProject.dto.event.EventRequest;
 import com.example.MOCKsProject.dto.event.EventResponse;
-import com.example.MOCKsProject.entity.main.Event;
+import com.example.MOCKsProject.entity.Event;
 
 public class EventMapper {
     public static EventResponse toDTO(Event event){

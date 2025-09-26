@@ -1,4 +1,4 @@
-package com.example.MOCKsProject.exception.main;
+package com.example.MOCKsProject.exception;
 
 public class InvalidCredentialsException extends RuntimeException{
     public InvalidCredentialsException(String message){

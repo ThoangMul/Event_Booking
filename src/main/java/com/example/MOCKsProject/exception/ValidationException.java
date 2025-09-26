@@ -1,4 +1,4 @@
-package com.example.MOCKsProject.exception.main;
+package com.example.MOCKsProject.exception;
 
 import java.util.List;
 import java.util.Map;

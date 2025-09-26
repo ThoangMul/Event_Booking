@@ -1,11 +1,11 @@
-package com.example.MOCKsProject.controller.main;
+package com.example.MOCKsProject.controller;
 
 import com.example.MOCKsProject.dto.login.LoginRequest;
 import com.example.MOCKsProject.dto.register.RegisterRequest;
 import com.example.MOCKsProject.dto.register.RegisterResponse;
 import com.example.MOCKsProject.dto.token.TokenResponse;
-import com.example.MOCKsProject.service.main.AuthService;
-import com.example.MOCKsProject.service.main.JwtService;
+import com.example.MOCKsProject.service.AuthService;
+import com.example.MOCKsProject.service.JwtService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

@@ -1,6 +1,6 @@
 package com.example.MOCKsProject.dto.register;
 
-import com.example.MOCKsProject.entity.main.Role;
+import com.example.MOCKsProject.entity.Role;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;

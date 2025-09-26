@@ -1,6 +1,6 @@
-package com.example.MOCKsProject.service.main;
+package com.example.MOCKsProject.service;
 
-import com.example.MOCKsProject.entity.main.User;
+import com.example.MOCKsProject.entity.User;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;

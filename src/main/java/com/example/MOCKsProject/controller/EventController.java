@@ -1,9 +1,9 @@
-package com.example.MOCKsProject.controller.main;
+package com.example.MOCKsProject.controller;
 
 import com.example.MOCKsProject.dto.event.EventRequest;
-import com.example.MOCKsProject.exception.main.ValidationException;
-import com.example.MOCKsProject.exception.main.ResourceNotFoundException;
-import com.example.MOCKsProject.service.main.EventService;
+import com.example.MOCKsProject.exception.ValidationException;
+import com.example.MOCKsProject.exception.ResourceNotFoundException;
+import com.example.MOCKsProject.service.EventService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

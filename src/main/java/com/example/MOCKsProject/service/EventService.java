@@ -1,11 +1,11 @@
-package com.example.MOCKsProject.service.main;
+package com.example.MOCKsProject.service;
 
 import com.example.MOCKsProject.dto.event.EventRequest;
 import com.example.MOCKsProject.dto.event.EventResponse;
-import com.example.MOCKsProject.entity.main.Event;
-import com.example.MOCKsProject.entity.main.User;
-import com.example.MOCKsProject.exception.main.ResourceNotFoundException;
-import com.example.MOCKsProject.mapper.main.EventMapper;
+import com.example.MOCKsProject.entity.Event;
+import com.example.MOCKsProject.entity.User;
+import com.example.MOCKsProject.exception.ResourceNotFoundException;
+import com.example.MOCKsProject.mapper.EventMapper;
 import com.example.MOCKsProject.repository.EventRepository;
 import com.example.MOCKsProject.repository.UserRepository;
 import org.springframework.data.domain.PageRequest;

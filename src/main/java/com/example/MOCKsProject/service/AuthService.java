@@ -1,10 +1,10 @@
-package com.example.MOCKsProject.service.main;
+package com.example.MOCKsProject.service;
 
 import com.example.MOCKsProject.dto.register.RegisterRequest;
 import com.example.MOCKsProject.dto.register.RegisterResponse;
 import com.example.MOCKsProject.dto.token.TokenResponse;
-import com.example.MOCKsProject.entity.main.Role;
-import com.example.MOCKsProject.entity.main.User;
+import com.example.MOCKsProject.entity.Role;
+import com.example.MOCKsProject.entity.User;
 import com.example.MOCKsProject.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
