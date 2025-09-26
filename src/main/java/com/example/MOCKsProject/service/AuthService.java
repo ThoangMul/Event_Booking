@@ -5,6 +5,7 @@ import com.example.MOCKsProject.dto.register.RegisterResponse;
 import com.example.MOCKsProject.dto.token.TokenResponse;
 import com.example.MOCKsProject.entity.Role;
 import com.example.MOCKsProject.entity.User;
+import com.example.MOCKsProject.exception.InvalidCredentialsException;
 import com.example.MOCKsProject.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -36,10 +37,7 @@ public class AuthService {
         user.setFullName(req.getFullName());
         user.setEmail(req.getEmail());
         user.setPassword(encoder.encode(req.getPassword()));
-        user.setRole(req.getRole() == null ? Role.USER : req.getRole());
-        user.setLocation(req.getLocation());
-        user.setLatitude(req.getLatitude());
-        user.setLongitude(req.getLongitude());
+        user.setRole(Role.USER);
 
         User saved = userRepo.save(user);
         return new RegisterResponse(saved.getId(), saved.getFullName(), saved.getEmail());
@@ -48,18 +46,21 @@ public class AuthService {
     // LOGIN (trả về TokenResponse)
     public TokenResponse login(String email, String password) {
         User user = userRepo.findByEmail(email)
-                .orElseThrow(() -> new IllegalArgumentException("Invalid email or password"));
+                .orElseThrow(() -> new InvalidCredentialsException());
 
         if (!encoder.matches(password, user.getPassword())) {
-            throw new IllegalArgumentException("Invalid email or password");
+            throw new InvalidCredentialsException();
         }
 
         String token = jwtService.generateToken(user);
         Date expireAt = jwtService.extractExpiration(token);
-        ZonedDateTime expireJST = expireAt.toInstant().atZone(ZoneId.of("Asia/Tokyo"));
-        String formattedExpire = expireJST.format(DateTimeFormatter.ISO_LOCAL_DATE_TIME);
+
+        String formattedExpire = expireAt.toInstant()
+                .atZone(ZoneId.of("UTC"))
+                .format(DateTimeFormatter.ISO_INSTANT);
 
         return new TokenResponse(token, formattedExpire);
     }
+
 }
 
