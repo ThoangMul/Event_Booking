@@ -1,5 +1,6 @@
 package com.example.MOCKsProject.security;
 
+import com.example.MOCKsProject.service.JpaUserDetailsService;
 import com.example.MOCKsProject.service.JwtService;
 import com.example.MOCKsProject.service.JpaUserDetailsService;
 import com.fasterxml.jackson.databind.ObjectMapper;

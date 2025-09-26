@@ -21,6 +21,9 @@ public class EventResponse {
         this.description = description;
         this.url = url;
     }
+    public EventResponse() {
+    }
+
 
     public Long getId() {
         return id;
