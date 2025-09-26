@@ -2,7 +2,6 @@ package com.example.MOCKsProject.mapper;
 
 import com.example.MOCKsProject.dto.profile.ProfileRequest;
 import com.example.MOCKsProject.dto.profile.ProfileResponse;
-import com.example.MOCKsProject.entity.User;
 
 
 public class ProfileMapper {
