@@ -1,11 +1,14 @@
-package com.example.MOCKsProject.controller;
+package com.example.MOCKsProject.booking;
 
-import com.example.MOCKsProject.dto.reminder.ReminderRequest;
-import com.example.MOCKsProject.dto.reminder.ReminderResponse;
+
+import com.example.MOCKsProject.controller.BookingController;
+import com.example.MOCKsProject.dto.booking.BookingRequest;
+import com.example.MOCKsProject.dto.booking.BookingResponse;
+
 import com.example.MOCKsProject.security.JwtAuthenticationFilter;
 import com.example.MOCKsProject.security.SecurityConfig;
+import com.example.MOCKsProject.service.BookingService;
 import com.example.MOCKsProject.service.JwtService;
-import com.example.MOCKsProject.service.ReminderService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -20,16 +23,19 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
 import static org.mockito.Mockito.*;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@WebMvcTest(controllers = ReminderController.class)
+@WebMvcTest(controllers = BookingController.class)
 @Import(SecurityConfig.class)
 @AutoConfigureMockMvc(addFilters = true)
-class ReminderControllerTest {
+class BookingControllerTest {
 
-    private static final String API = "/api/reminders";
+    private static final String API = "/api/bookings";
 
     @Autowired
     private MockMvc mockMvc;
@@ -38,7 +44,7 @@ class ReminderControllerTest {
     private ObjectMapper objectMapper;
 
     @MockitoBean
-    private ReminderService reminderService;
+    private BookingService bookingService;
 
     @MockitoBean
     private JwtAuthenticationFilter jwtAuthenticationFilter;
@@ -48,6 +54,13 @@ class ReminderControllerTest {
 
     @MockitoBean
     private JwtService jwtService;
+
+    @MockitoBean
+    private com.example.MOCKsProject.exception.CustomAuthenticationEntryPoint customAuthenticationEntryPoint;
+
+    @MockitoBean
+    private com.example.MOCKsProject.exception.CustomAccessDeniedHandler customAccessDeniedHandler;
+
 
     @BeforeEach
     void setupSecurityFilterPassThrough() throws Exception {
@@ -61,44 +74,30 @@ class ReminderControllerTest {
     }
 
     @Test
-    @DisplayName("PUT /api/reminders — returns 200 when update reminder success & ROLE_USER")
+    @DisplayName("POST /api/bookings — returns 201 when valid request & ROLE_USER")
     @org.springframework.security.test.context.support.WithMockUser(roles = {"USER"})
-    void updateReminder_returns200_whenValid() throws Exception {
-        ReminderRequest request = new ReminderRequest(true);
-        ReminderResponse response = new ReminderResponse(true);
+    void createBooking_returns201_whenValid() throws Exception {
+        BookingRequest request = new BookingRequest(2, 101L);
+        BookingResponse response = new BookingResponse(
+                501L,
+                new BookingResponse.EventSummary(101L, "Art Exhibition", LocalDateTime.now().plusDays(1), "HCM"),
+                2,
+                BigDecimal.valueOf(200),
+                "PENDING"
+        );
 
-        when(reminderService.updateReminder(anyLong(), any(ReminderRequest.class)))
-                .thenReturn(response);
+        when(bookingService.createBooking(anyLong(), any(BookingRequest.class))).thenReturn(response);
 
-        mockMvc.perform(put(API)
+
+        mockMvc.perform(post(API)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request))
                         .header("Authorization", "Bearer dummy-token"))
-                .andExpect(status().isOk())
+                .andExpect(status().isCreated())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
-                .andExpect(jsonPath("$.success").value(true))
-                .andExpect(jsonPath("$.data.eventReminder").value(true));
+                .andExpect(jsonPath("$.data.bookingId").value(501));
 
-        verify(reminderService).updateReminder(anyLong(), any(ReminderRequest.class));
-    }
 
-    @Test
-    @DisplayName("PUT /api/reminders — returns 404 when user not found")
-    @org.springframework.security.test.context.support.WithMockUser(roles = {"USER"})
-    void updateReminder_returns404_whenUserNotFound() throws Exception {
-        ReminderRequest request = new ReminderRequest(true);
-
-        when(reminderService.updateReminder(anyLong(), any(ReminderRequest.class)))
-                .thenThrow(new RuntimeException("User not found"));
-
-        mockMvc.perform(put(API)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(request))
-                        .header("Authorization", "Bearer dummy-token"))
-                .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.success").value(false))
-                .andExpect(jsonPath("$.message").value("User not found"));
-
-        verify(reminderService).updateReminder(anyLong(), any(ReminderRequest.class));
+        verify(bookingService).createBooking(anyLong(), any(BookingRequest.class));
     }
 }

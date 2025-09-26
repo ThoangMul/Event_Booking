@@ -1,4 +1,4 @@
-package com.example.MOCKsProject.service;
+package com.example.MOCKsProject.booking;
 
 import com.example.MOCKsProject.dto.booking.BookingRequest;
 import com.example.MOCKsProject.dto.booking.BookingResponse;
@@ -10,6 +10,7 @@ import com.example.MOCKsProject.mapper.BookingMapper;
 import com.example.MOCKsProject.repository.BookingRepository;
 import com.example.MOCKsProject.repository.EventRepository;
 import com.example.MOCKsProject.repository.UserRepository;
+import com.example.MOCKsProject.service.BookingService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

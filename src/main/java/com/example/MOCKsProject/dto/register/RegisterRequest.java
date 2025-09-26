@@ -1,10 +1,13 @@
 package com.example.MOCKsProject.dto.register;
 
+import com.example.MOCKsProject.entity.Role;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.math.BigDecimal;
 
 @Getter
 @Setter
@@ -28,4 +31,12 @@ public class RegisterRequest {
             message = "Password must be at least 8 characters and contain letters and numbers"
     )
     private String password;
+
+    private Role role;
+
+    private String location;
+
+    private BigDecimal latitude;
+
+    private BigDecimal longitude;
 }

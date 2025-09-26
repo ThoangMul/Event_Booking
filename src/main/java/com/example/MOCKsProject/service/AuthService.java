@@ -36,7 +36,10 @@ public class AuthService {
         user.setFullName(req.getFullName());
         user.setEmail(req.getEmail());
         user.setPassword(encoder.encode(req.getPassword()));
-        user.setRole(Role.USER);
+        user.setRole(req.getRole() == null ? Role.USER : req.getRole());
+        user.setLocation(req.getLocation());
+        user.setLatitude(req.getLatitude());
+        user.setLongitude(req.getLongitude());
 
         User saved = userRepo.save(user);
         return new RegisterResponse(saved.getId(), saved.getFullName(), saved.getEmail());

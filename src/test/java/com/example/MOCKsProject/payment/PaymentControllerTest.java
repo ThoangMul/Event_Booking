@@ -1,13 +1,11 @@
-package com.example.MOCKsProject.controller;
+package com.example.MOCKsProject.payment;
 
-
-import com.example.MOCKsProject.dto.booking.BookingRequest;
-import com.example.MOCKsProject.dto.booking.BookingResponse;
-
+import com.example.MOCKsProject.controller.PaymentController;
+import com.example.MOCKsProject.dto.payment.PaymentRequest;
+import com.example.MOCKsProject.dto.payment.PaymentResponse;
 import com.example.MOCKsProject.security.JwtAuthenticationFilter;
 import com.example.MOCKsProject.security.SecurityConfig;
-import com.example.MOCKsProject.service.BookingService;
-import com.example.MOCKsProject.service.JwtService;
+import com.example.MOCKsProject.service.PaymentService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -23,18 +21,17 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@WebMvcTest(controllers = BookingController.class)
+@WebMvcTest(controllers = PaymentController.class)
 @Import(SecurityConfig.class)
 @AutoConfigureMockMvc(addFilters = true)
-class BookingControllerTest {
+class PaymentControllerTest {
 
-    private static final String API = "/api/bookings";
+    private static final String API = "/api/payments";
 
     @Autowired
     private MockMvc mockMvc;
@@ -43,7 +40,7 @@ class BookingControllerTest {
     private ObjectMapper objectMapper;
 
     @MockitoBean
-    private BookingService bookingService;
+    private PaymentService paymentService;
 
     @MockitoBean
     private JwtAuthenticationFilter jwtAuthenticationFilter;
@@ -52,8 +49,10 @@ class BookingControllerTest {
     private UserDetailsService userDetailsService;
 
     @MockitoBean
-    private JwtService jwtService;
+    private com.example.MOCKsProject.exception.CustomAuthenticationEntryPoint customAuthenticationEntryPoint;
 
+    @MockitoBean
+    private com.example.MOCKsProject.exception.CustomAccessDeniedHandler customAccessDeniedHandler;
 
     @BeforeEach
     void setupSecurityFilterPassThrough() throws Exception {
@@ -67,30 +66,26 @@ class BookingControllerTest {
     }
 
     @Test
-    @DisplayName("POST /api/bookings — returns 201 when valid request & ROLE_USER")
+    @DisplayName("POST /api/payments — returns 200 when valid request & ROLE_USER")
     @org.springframework.security.test.context.support.WithMockUser(roles = {"USER"})
-    void createBooking_returns201_whenValid() throws Exception {
-        BookingRequest request = new BookingRequest(2, 101L);
-        BookingResponse response = new BookingResponse(
-                501L,
-                new BookingResponse.EventSummary(101L, "Art Exhibition", LocalDateTime.now().plusDays(1), "HCM"),
-                2,
-                BigDecimal.valueOf(200),
-                "PENDING"
-        );
+    void createPayment_returns200_whenValid() throws Exception {
+        PaymentRequest request = new PaymentRequest(501L, "1234567890123456", "12/25", "123");
+        PaymentResponse response = new PaymentResponse(1001L, 501L, BigDecimal.valueOf(200), "PAID");
 
-        when(bookingService.createBooking(anyLong(), any(BookingRequest.class))).thenReturn(response);
-
+        when(paymentService.processPayment(any(PaymentRequest.class))).thenReturn(response);
 
         mockMvc.perform(post(API)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request))
                         .header("Authorization", "Bearer dummy-token"))
-                .andExpect(status().isCreated())
+                .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
-                .andExpect(jsonPath("$.data.bookingId").value(501));
+                .andExpect(jsonPath("$.data.paymentId").value(1001))
+                .andExpect(jsonPath("$.data.bookingId").value(501))
+                .andExpect(jsonPath("$.data.amount").value(200))
+                .andExpect(jsonPath("$.data.status").value("PAID"));
 
 
-        verify(bookingService).createBooking(anyLong(), any(BookingRequest.class));
+        verify(paymentService).processPayment(any(PaymentRequest.class));
     }
 }

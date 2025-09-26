@@ -1,4 +1,4 @@
-package com.example.MOCKsProject.service;
+package com.example.MOCKsProject.payment;
 
 import com.example.MOCKsProject.dto.payment.PaymentRequest;
 import com.example.MOCKsProject.dto.payment.PaymentResponse;
@@ -10,6 +10,7 @@ import com.example.MOCKsProject.exception.NotFoundException;
 import com.example.MOCKsProject.mapper.PaymentMapper;
 import com.example.MOCKsProject.repository.BookingRepository;
 import com.example.MOCKsProject.repository.PaymentRepository;
+import com.example.MOCKsProject.service.PaymentService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

@@ -9,6 +9,9 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import java.time.LocalDateTime;
+
+import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.Collection;
 import java.util.List;
 
@@ -40,9 +43,17 @@ public class User implements UserDetails {
     @Column(nullable = false, columnDefinition = "ENUM('USER','ADMIN') DEFAULT 'USER'")
     private Role role = Role.USER;
 
-    @Column(name = "created_at", insertable = false, updatable = false,
-            columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
-    private LocalDateTime createdAt;
+    @Column(name = "created_at", updatable = false, insertable = false)
+    private Instant createdAt;
+
+    @Column(name = "location")
+    private String location;
+
+    @Column(name = "latitude")
+    private BigDecimal latitude;
+
+    @Column(name = "longitude")
+    private BigDecimal longitude;
 
     // UserDetails implementation
     @Override
@@ -55,8 +66,20 @@ public class User implements UserDetails {
         return email;
     }
 
-    @Override public boolean isAccountNonExpired() { return true; }
-    @Override public boolean isAccountNonLocked() { return true; }
-    @Override public boolean isCredentialsNonExpired() { return true; }
-    @Override public boolean isEnabled() { return true; }
+    @Override
+    public boolean isAccountNonExpired() {
+        return true; }
+
+    @Override
+    public boolean isAccountNonLocked() {
+        return true; }
+
+    @Override
+    public boolean isCredentialsNonExpired() {
+        return true; }
+
+    @Override
+    public boolean isEnabled() {
+        return true;
+    }
 }

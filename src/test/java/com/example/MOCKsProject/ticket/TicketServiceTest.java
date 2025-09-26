@@ -1,4 +1,4 @@
-package com.example.MOCKsProject.service;
+package com.example.MOCKsProject.ticket;
 
 
 import com.example.MOCKsProject.dto.ticket.TicketResponse;
@@ -8,6 +8,7 @@ import com.example.MOCKsProject.entity.User;
 import com.example.MOCKsProject.exception.NotFoundException;
 import com.example.MOCKsProject.mapper.TicketMapper;
 import com.example.MOCKsProject.repository.BookingRepository;
+import com.example.MOCKsProject.service.TicketService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

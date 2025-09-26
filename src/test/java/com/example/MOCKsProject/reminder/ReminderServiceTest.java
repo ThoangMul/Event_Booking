@@ -1,4 +1,4 @@
-package com.example.MOCKsProject.service;
+package com.example.MOCKsProject.reminder;
 
 import com.example.MOCKsProject.dto.reminder.ReminderRequest;
 import com.example.MOCKsProject.dto.reminder.ReminderResponse;
@@ -8,6 +8,7 @@ import com.example.MOCKsProject.entity.reminder.Reminder;
 import com.example.MOCKsProject.mapper.ReminderMapper;
 import com.example.MOCKsProject.repository.ReminderRepository;
 import com.example.MOCKsProject.repository.UserRepository;
+import com.example.MOCKsProject.service.ReminderService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

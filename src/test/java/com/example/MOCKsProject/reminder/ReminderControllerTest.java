@@ -1,11 +1,13 @@
-package com.example.MOCKsProject.controller;
+package com.example.MOCKsProject.reminder;
 
-import com.example.MOCKsProject.dto.ticket.TicketResponse;
+import com.example.MOCKsProject.controller.ReminderController;
+import com.example.MOCKsProject.dto.reminder.ReminderRequest;
+import com.example.MOCKsProject.dto.reminder.ReminderResponse;
 import com.example.MOCKsProject.exception.NotFoundException;
 import com.example.MOCKsProject.security.JwtAuthenticationFilter;
 import com.example.MOCKsProject.security.SecurityConfig;
 import com.example.MOCKsProject.service.JwtService;
-import com.example.MOCKsProject.service.TicketService;
+import com.example.MOCKsProject.service.ReminderService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -20,19 +22,16 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import java.time.LocalDateTime;
-import java.util.List;
-
 import static org.mockito.Mockito.*;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@WebMvcTest(controllers = TicketController.class)
+@WebMvcTest(controllers = ReminderController.class)
 @Import(SecurityConfig.class)
 @AutoConfigureMockMvc(addFilters = true)
-class TicketControllerTest {
+class ReminderControllerTest {
 
-    private static final String API = "/api/tickets";
+    private static final String API = "/api/users/reminders";
 
     @Autowired
     private MockMvc mockMvc;
@@ -41,7 +40,7 @@ class TicketControllerTest {
     private ObjectMapper objectMapper;
 
     @MockitoBean
-    private TicketService ticketService;
+    private ReminderService reminderService;
 
     @MockitoBean
     private JwtAuthenticationFilter jwtAuthenticationFilter;
@@ -51,6 +50,12 @@ class TicketControllerTest {
 
     @MockitoBean
     private JwtService jwtService;
+
+    @MockitoBean
+    private com.example.MOCKsProject.exception.CustomAuthenticationEntryPoint customAuthenticationEntryPoint;
+
+    @MockitoBean
+    private com.example.MOCKsProject.exception.CustomAccessDeniedHandler customAccessDeniedHandler;
 
     @BeforeEach
     void setupSecurityFilterPassThrough() throws Exception {
@@ -64,43 +69,44 @@ class TicketControllerTest {
     }
 
     @Test
-    @DisplayName("GET /api/tickets — returns 200 and ticket list when ROLE_USER")
+    @DisplayName("PUT /api/reminders — returns 200 when update reminder success & ROLE_USER")
     @org.springframework.security.test.context.support.WithMockUser(roles = {"USER"})
-    void getMyTickets_returns200_whenUserHasTickets() throws Exception {
-        TicketResponse ticket1 = new TicketResponse(
-                1001L,
-                new TicketResponse.EventSummary(101L, "Music Concert", LocalDateTime.now().plusDays(1), "HCM"),
-                2,
-                "PAID"
-        );
+    void updateReminder_returns200_whenValid() throws Exception {
+        ReminderRequest request = new ReminderRequest(true);
+        ReminderResponse response = new ReminderResponse(true);
 
-        when(ticketService.getMyTickets(anyLong())).thenReturn(List.of(ticket1));
+        when(reminderService.updateReminder(anyLong(), any(ReminderRequest.class)))
+                .thenReturn(response);
 
-        mockMvc.perform(get(API)
+        mockMvc.perform(put(API)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request))
                         .header("Authorization", "Bearer dummy-token"))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$.success").value(true))
-                .andExpect(jsonPath("$.data[0].ticketId").value(1001))
-                .andExpect(jsonPath("$.data[0].event.title").value("Music Concert"));
+                .andExpect(jsonPath("$.data.eventReminder").value(true));
 
-        verify(ticketService).getMyTickets(anyLong());
+        verify(reminderService).updateReminder(anyLong(), any(ReminderRequest.class));
     }
 
     @Test
-    @DisplayName("GET /api/tickets — returns 404 when user has no tickets")
+    @DisplayName("PUT /api/reminders — returns 404 when user not found")
     @org.springframework.security.test.context.support.WithMockUser(roles = {"USER"})
-    void getMyTickets_returns404_whenUserHasNoTickets() throws Exception {
-        when(ticketService.getMyTickets(anyLong()))
-                .thenThrow(new NotFoundException("No tickets found for this user"));
+    void updateReminder_returns404_whenUserNotFound() throws Exception {
+        ReminderRequest request = new ReminderRequest(true);
 
-        mockMvc.perform(get(API)
+        when(reminderService.updateReminder(anyLong(), any(ReminderRequest.class)))
+                .thenThrow(new NotFoundException("User not found"));
+
+        mockMvc.perform(put(API)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request))
                         .header("Authorization", "Bearer dummy-token"))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.success").value(false))
-                .andExpect(jsonPath("$.message").value("No tickets found for this user"));
+                .andExpect(jsonPath("$.message").value("User not found"));
 
-        verify(ticketService).getMyTickets(anyLong());
+        verify(reminderService).updateReminder(anyLong(), any(ReminderRequest.class));
     }
-
 }

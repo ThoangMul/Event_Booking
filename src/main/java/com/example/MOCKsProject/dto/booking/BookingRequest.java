@@ -37,5 +37,3 @@ public class BookingRequest {
         this.quantity = quantity;
     }
 }
-
-
