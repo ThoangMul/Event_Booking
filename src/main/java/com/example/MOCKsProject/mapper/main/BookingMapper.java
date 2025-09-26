@@ -1,4 +1,4 @@
-package com.example.MOCKsProject.mapper;
+package com.example.MOCKsProject.mapper.main;
 
 import com.example.MOCKsProject.dto.booking.BookingRequest;
 import com.example.MOCKsProject.dto.booking.BookingResponse;

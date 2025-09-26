@@ -1,8 +1,7 @@
-package com.example.MOCKsProject.security;
+package com.example.MOCKsProject.security.main;
 
-import com.example.MOCKsProject.exception.CustomAccessDeniedHandler;
-import com.example.MOCKsProject.exception.CustomAuthenticationEntryPoint;
-import jakarta.servlet.http.HttpServletResponse;
+import com.example.MOCKsProject.exception.main.CustomAccessDeniedHandler;
+import com.example.MOCKsProject.exception.main.CustomAuthenticationEntryPoint;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;

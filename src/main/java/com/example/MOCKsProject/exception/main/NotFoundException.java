@@ -1,4 +1,4 @@
-package com.example.MOCKsProject.exception;
+package com.example.MOCKsProject.exception.main;
 
 public class NotFoundException extends RuntimeException {
     public NotFoundException(Long id) {

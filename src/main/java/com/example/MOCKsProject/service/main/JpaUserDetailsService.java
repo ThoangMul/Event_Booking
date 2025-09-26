@@ -1,4 +1,4 @@
-package com.example.MOCKsProject.service;
+package com.example.MOCKsProject.service.main;
 
 import com.example.MOCKsProject.repository.UserRepository;
 import org.springframework.security.core.userdetails.UserDetails;

@@ -1,4 +1,4 @@
-package com.example.MOCKsProject.exception;
+package com.example.MOCKsProject.exception.main;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;

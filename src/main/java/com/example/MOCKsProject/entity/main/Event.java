@@ -1,4 +1,4 @@
-package com.example.MOCKsProject.entity;
+package com.example.MOCKsProject.entity.main;
 
 import jakarta.persistence.*;
 

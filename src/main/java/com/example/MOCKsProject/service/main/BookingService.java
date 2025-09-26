@@ -1,13 +1,13 @@
-package com.example.MOCKsProject.service;
+package com.example.MOCKsProject.service.main;
 
 import com.example.MOCKsProject.dto.booking.BookingRequest;
 import com.example.MOCKsProject.dto.booking.BookingResponse;
-import com.example.MOCKsProject.entity.User;
+import com.example.MOCKsProject.entity.main.User;
 import com.example.MOCKsProject.entity.booking.Booking;
 import com.example.MOCKsProject.entity.booking.BookingStatus;
-import com.example.MOCKsProject.entity.Event;
-import com.example.MOCKsProject.exception.NotFoundException;
-import com.example.MOCKsProject.mapper.BookingMapper;
+import com.example.MOCKsProject.entity.main.Event;
+import com.example.MOCKsProject.exception.main.NotFoundException;
+import com.example.MOCKsProject.mapper.main.BookingMapper;
 import com.example.MOCKsProject.repository.BookingRepository;
 import com.example.MOCKsProject.repository.EventRepository;
 import com.example.MOCKsProject.repository.UserRepository;

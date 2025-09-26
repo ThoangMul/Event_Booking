@@ -1,9 +1,9 @@
-package com.example.MOCKsProject.controller;
+package com.example.MOCKsProject.controller.main;
 
 import com.example.MOCKsProject.dto.booking.BookingRequest;
 import com.example.MOCKsProject.dto.booking.BookingResponse;
-import com.example.MOCKsProject.service.BookingService;
-import com.example.MOCKsProject.service.JwtService;
+import com.example.MOCKsProject.service.main.BookingService;
+import com.example.MOCKsProject.service.main.JwtService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

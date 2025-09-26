@@ -1,7 +1,7 @@
 package com.example.MOCKsProject.entity.booking;
 
-import com.example.MOCKsProject.entity.Event;
-import com.example.MOCKsProject.entity.User;
+import com.example.MOCKsProject.entity.main.Event;
+import com.example.MOCKsProject.entity.main.User;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
