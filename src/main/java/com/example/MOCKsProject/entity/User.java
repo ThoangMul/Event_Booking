@@ -8,6 +8,8 @@ import lombok.Setter;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
+
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Collection;
 import java.util.List;
@@ -42,6 +44,15 @@ public class User implements UserDetails {
 
     @Column(name = "created_at", updatable = false, insertable = false)
     private Instant createdAt;
+
+    @Column(name = "location")
+    private String location;
+
+    @Column(name = "latitude")
+    private BigDecimal latitude;
+
+    @Column(name = "longitude")
+    private BigDecimal longitude;
 
     // UserDetails implementation
     @Override
