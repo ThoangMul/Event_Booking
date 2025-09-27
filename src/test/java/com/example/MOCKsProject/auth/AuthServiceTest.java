@@ -118,7 +118,7 @@ class AuthServiceTest {
         when(userRepo.findByEmail("han@example.com")).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> authService.login("han@example.com", "12345678"))
-                .isInstanceOf(IllegalArgumentException.class)
+                .isInstanceOf(com.example.MOCKsProject.exception.InvalidCredentialsException.class)
                 .hasMessage("Invalid email or password");
 
         verify(encoder, never()).matches(anyString(), anyString());
@@ -132,9 +132,10 @@ class AuthServiceTest {
         when(encoder.matches("wrong-pass", "encoded-pass")).thenReturn(false);
 
         assertThatThrownBy(() -> authService.login("han@example.com", "wrong-pass"))
-                .isInstanceOf(IllegalArgumentException.class)
+                .isInstanceOf(com.example.MOCKsProject.exception.InvalidCredentialsException.class)
                 .hasMessage("Invalid email or password");
 
         verify(jwtService, never()).generateToken(any(User.class));
     }
+
 }

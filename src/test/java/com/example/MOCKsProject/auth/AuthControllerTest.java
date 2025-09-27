@@ -6,6 +6,7 @@ import com.example.MOCKsProject.dto.register.RegisterRequest;
 import com.example.MOCKsProject.dto.register.RegisterResponse;
 import com.example.MOCKsProject.dto.token.TokenResponse;
 import com.example.MOCKsProject.exception.GlobalExceptionHandler;
+import com.example.MOCKsProject.exception.InvalidCredentialsException;
 import com.example.MOCKsProject.security.JwtAuthenticationFilter;
 import com.example.MOCKsProject.security.SecurityConfig;
 import com.example.MOCKsProject.service.AuthService;
@@ -145,7 +146,7 @@ class AuthControllerTest {
         LoginRequest request = new LoginRequest("a@example.com", "wrongPass");
 
         when(authService.login(eq("a@example.com"), eq("wrongPass")))
-                .thenThrow(new IllegalArgumentException("Invalid email or password"));
+                .thenThrow(new InvalidCredentialsException());
 
         mockMvc.perform(post(API + "/login")
                         .contentType(MediaType.APPLICATION_JSON)
